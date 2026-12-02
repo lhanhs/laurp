@@ -42,3 +42,16 @@ def networking(action: str, package: str):
     response.raise_for_status()
     return response.json()["results"]
 
+def requestsudo():
+    if os.geteuid() != 0:
+        cmd.insert(0, "sudo")
+
+def packagesexist(packages: list[str]) -> list[str]:
+    return [
+        package for package in packages
+        if subprocess.run(
+            ["pacman", "-Q", package],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL
+        ).returncode == 0
+    ]
