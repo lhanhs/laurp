@@ -1,5 +1,7 @@
 # core.py provides core functionality for the helper and is intended for internal use only.
 import requests
+import platform
+import shutil
 
 def makelogfile():
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f")
